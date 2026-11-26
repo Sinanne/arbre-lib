@@ -1,0 +1,343 @@
+import type { Book } from '../types/library';
+
+export const BOOKS: Book[] = [
+  {
+    id: 'algiers-chronicles',
+    title: {
+      fr: "Les Cahiers d'Alger et de la Casbah",
+      ar: 'دفاتر الجزائر والقصبة',
+    },
+    author: {
+      fr: 'Yasmine Belkacem',
+      ar: 'ياسمين بلقاسم',
+    },
+    category: 'fiction',
+    language: 'fr',
+    condition: 'new',
+    priceDzd: 1850,
+    publisher: {
+      fr: 'Éditions Barzakh',
+      ar: 'منشورات البرزخ',
+    },
+    year: 2025,
+    pages: 264,
+    isbn: '978-9931-04-112-8',
+    inStock: true,
+    featured: true,
+    imageUrl: '/src/assets/images/book_algiers_chronicles_1795710087116.jpg',
+    coverStyle: {
+      bg: '#F3EFE6',
+      accent: '#1B4332',
+      text: '#191816',
+      motif: 'botanical',
+    },
+    synopsis: {
+      fr: "À travers les escaliers blanchis à la chaux et les librairies de quartier, une jeune archiviste retrouve la correspondance oubliée d'un relieur d'Alger entre 1958 et 1994.",
+      ar: 'عبر أزقة القصبة البيضاء ومكتبات الأحياء القديمة، تكتشف باحثة شابة رسائل منسية لمجلّد كتب عاصمي تمتد بين عامي 1958 و1994.',
+    },
+    excerpt: {
+      fr: "« Chaque matin, dès que le soleil effleurait les volets bleus de la rue Didouche, mon grand-père ouvrait ses caisses de papier vergé comme on ouvre les fenêtres sur la baie. Il disait qu'une ville sans libraires perd le fil de ses propres rêves. »",
+      ar: '«كل صباح، ما إن يلامس الضوء شرفات المدينة البيضاء، كان جدي يفتح صناديق الورق الفاخر كما تُفتح النوافذ على البحر، وهو يردد أن المدينة التي تغيب عنها المكتبات تفقد خيط أحلامها.»',
+    },
+  },
+  {
+    id: 'diwan-sidi-yahia',
+    title: {
+      fr: 'Chants de l’Olivier et du Vent',
+      ar: 'ديوان الزيتون والريح',
+    },
+    author: {
+      fr: 'Kamel Benmansour',
+      ar: 'كمال بن منصور',
+    },
+    category: 'poetry',
+    language: 'bilingual',
+    condition: 'new',
+    priceDzd: 1450,
+    publisher: {
+      fr: 'Éditions Chihab',
+      ar: 'منشورات الشهاب',
+    },
+    year: 2026,
+    pages: 152,
+    isbn: '978-9947-39-204-1',
+    inStock: true,
+    featured: true,
+    imageUrl: '/src/assets/images/book_arabesque_poetry_1795710087517.jpg',
+    coverStyle: {
+      bg: '#233831',
+      accent: '#C9A96E',
+      text: '#FAF9F6',
+      motif: 'geometric',
+    },
+    synopsis: {
+      fr: 'Recueil bilingue arabe-français réunissant quarante-deux poèmes consacrés aux collines d’Alger, aux patios de Tipaza et à la mémoire des voix méditerranéennes.',
+      ar: 'ديوان شعري ثنائي اللغة (عربي – فرنسي) يضم اثنتين وأربعين قصيدة تتغنى بهضاب الجزائر، وباحات تيبازة، وذاكرة الصوت المتوسطي.',
+    },
+    excerpt: {
+      fr: "« Sous l’écorce des mots anciens / dort encore la pluie d’octobre / et chaque feuille qui tremble / nomme une rive que l’on n’oublie pas. »",
+      ar: '«تحت لحاء الكلمات الأولى / ما زال ينام مطر تشرين / وكل ورقة ترتجف في الريح / تُسمّي ضفةً لا تغيب عن القلب.»',
+    },
+  },
+  {
+    id: 'mediterranean-arches',
+    title: {
+      fr: 'Architectures & Mémoires du Maghreb',
+      ar: 'عمارة المغرب وذاكرة الحجر',
+    },
+    author: {
+      fr: 'Dr. Nadia Cherif',
+      ar: 'د. نادية شريف',
+    },
+    category: 'essays',
+    language: 'fr',
+    condition: 'new',
+    priceDzd: 3200,
+    publisher: {
+      fr: 'Casbah Éditions',
+      ar: 'دار القصبة للنشر',
+    },
+    year: 2024,
+    pages: 340,
+    isbn: '978-9961-64-882-3',
+    inStock: true,
+    featured: true,
+    imageUrl: '/src/assets/images/book_mediterranean_essays_1795710088495.jpg',
+    coverStyle: {
+      bg: '#DED6C6',
+      accent: '#7A5C38',
+      text: '#191816',
+      motif: 'arch',
+    },
+    synopsis: {
+      fr: "Un essai richement documenté sur le dialogue entre pierre mauresque, faïence andalouse et modernisme méditerranéen dans les cités d'Afrique du Nord.",
+      ar: 'دراسة موثقة تستكشف الحوار الجمالي بين العمارة المغاربية والزليج الأندلسي والحداثة المتوسطية في حواضر شمال إفريقيا.',
+    },
+    excerpt: {
+      fr: "« L’arc outrepassé n’est pas une simple figure de pierre : il organise la lumière intérieure, ménage l’ombre et transforme la cour domestique en observatoire du ciel. »",
+      ar: '«ليس القوس المغاربي مجرد زخرف حجري، بل هو هندسة للضوء والظل تحوّل فناء الدار إلى مرصد هادئ للسماء.»',
+    },
+  },
+  {
+    id: 'al-ard-al-baida',
+    title: {
+      fr: 'Les Nuits de la Plume Blanche',
+      ar: 'ليالي الريشة البيضاء',
+    },
+    author: {
+      fr: 'Tarek Ziani',
+      ar: 'طارق زياني',
+    },
+    category: 'fiction',
+    language: 'ar',
+    condition: 'new',
+    priceDzd: 1200,
+    publisher: {
+      fr: 'Dar El-Gharb',
+      ar: 'دار الغرب للنشر',
+    },
+    year: 2025,
+    pages: 218,
+    isbn: '978-9931-22-415-0',
+    inStock: true,
+    coverStyle: {
+      bg: '#1E2D28',
+      accent: '#D8C39E',
+      text: '#FAF9F6',
+      motif: 'calligraphy',
+    },
+    synopsis: {
+      fr: "Dans un café littéraire de Constantine puis d'Alger, un calligraphe aveugle enseigne à son apprenti comment écouter le rythme des phrases avant de tracer l'encre.",
+      ar: 'بين مقاهي قسنطينة والجزائر، يروي خطاط كفيف لتلميذه أسرار إيقاع الحرف العربي قبل أن يلامس القلم بياض الورق.',
+    },
+    excerpt: {
+      fr: "« La lettre n’existe vraiment qu’au moment où celui qui la lit retient son souffle entre deux points. »",
+      ar: '«لا يولد الحرف على الورق حقاً إلا في تلك اللحظة التي يحبس فيها القارئ أنفاسه بين نقطتين.»',
+    },
+  },
+  {
+    id: 'dib-rare-edition',
+    title: {
+      fr: 'La Grande Maison (Édition ancienne 1978)',
+      ar: 'الدار الكبيرة (طبعة قديمة 1978)',
+    },
+    author: {
+      fr: 'Mohammed Dib',
+      ar: 'محمد ديب',
+    },
+    category: 'used_rare',
+    language: 'fr',
+    condition: 'used',
+    priceDzd: 2600,
+    publisher: {
+      fr: 'SNED / Seuil (Occasion)',
+      ar: 'الشركة الوطنية للنشر (مستعمل)',
+    },
+    year: 1978,
+    pages: 192,
+    isbn: 'OCC-1978-DIB-04',
+    inStock: true,
+    coverStyle: {
+      bg: '#EAE4D7',
+      accent: '#3F4A3C',
+      text: '#191816',
+      motif: 'medallion',
+    },
+    synopsis: {
+      fr: "Exemplaire d'occasion en très bel état de conservation, dos solide et pages jaunies d'époque. Premier volet fondateur de la trilogie « Algérie ».",
+      ar: 'نسخة مستعملة محفوظة بحالة ممتازة تعود إلى أواخر السبعينيات، تمثل الجزء الأول من ثلاثية «الجزائر» الخالدة للأديب محمد ديب.',
+    },
+    excerpt: {
+      fr: "« Dar Sbitar s’éveillait dans une rumeur de seaux d’eau froide et de voix matinales qui traversaient la cour comme un seul chant grave. »",
+      ar: '«كانت دار سبيطار تستيقظ على وقع دلاء الماء البارد وأصوات الصباح التي تعبر الفناء كأنها نشيد واحد.»',
+    },
+  },
+  {
+    id: 'ibn-khaldoun-prolegomenes',
+    title: {
+      fr: 'Introduction à la Muqaddima (Choix annoté)',
+      ar: 'مختارات مشروحة من مقدمة ابن خلدون',
+    },
+    author: {
+      fr: 'Ibn Khaldoun · Éd. critique',
+      ar: 'ابن خلدون · تحقيق نقدي',
+    },
+    category: 'essays',
+    language: 'ar',
+    condition: 'new',
+    priceDzd: 1950,
+    publisher: {
+      fr: 'Al-Maktaba Al-Asriya',
+      ar: 'المكتبة العصرية',
+    },
+    year: 2024,
+    pages: 390,
+    isbn: '978-9953-34-701-5',
+    inStock: true,
+    coverStyle: {
+      bg: '#3B2F26',
+      accent: '#D9C29C',
+      text: '#FAF9F6',
+      motif: 'arch',
+    },
+    synopsis: {
+      fr: 'Édition critique contemporaine des chapitres essentiels sur la sociologie urbaine, la transmission du savoir et l’histoire des civilisations.',
+      ar: 'طبعة محققة تضم الفصول الجوهرية حول العمران البشري، وأحوال المدن، وصناعة العلم وتطور المجتمعات.',
+    },
+    excerpt: {
+      fr: "« L’histoire, dans sa vérité profonde, est méditation sur les causes premières des cités et de la sagesse humaine. »",
+      ar: '«إن فن التاريخ في حقيقته نظر وتحقيق، وتعليل للكائنات ومبادئها دقيق، وعلم بكيفيات الوقائع وأسبابها عميق.»',
+    },
+  },
+  {
+    id: 'contes-jardin-essais',
+    title: {
+      fr: 'Le Petit Botaniste du Jardin d’Essai',
+      ar: 'عالم النبات الصغير في حديقة التجارب',
+    },
+    author: {
+      fr: 'Meriem & Salima Kaci',
+      ar: 'مريم وسليمة قاسي',
+    },
+    category: 'youth',
+    language: 'bilingual',
+    condition: 'new',
+    priceDzd: 950,
+    publisher: {
+      fr: 'Éditions Dalimen',
+      ar: 'منشورات داليمن',
+    },
+    year: 2025,
+    pages: 64,
+    isbn: '978-9947-63-118-9',
+    inStock: true,
+    coverStyle: {
+      bg: '#E3EBE5',
+      accent: '#1B4332',
+      text: '#191816',
+      motif: 'botanical',
+    },
+    synopsis: {
+      fr: 'Album illustré bilingue dès 7 ans : un voyage poétique parmi les dragonniers, bambous et ficus centenaires du Jardin d’Essai du Hamma.',
+      ar: 'قصة مصورة ثنائية اللغة للأطفال من سن 7 سنوات، تأخذهم في رحلة شاعرية بين أشجار البامبو والتنين المعمرة في حديقة التجارب بالحامة.',
+    },
+    excerpt: {
+      fr: "« Sais-tu que certains arbres d’Alger gardent dans leurs anneaux de bois la mémoire de cent cinquante printemps ? »",
+      ar: '«هل تعلم أن بعض أشجار الجزائر تحتفظ في حلقات جذوعها بذاكرة مئة وخمسين ربيعاً؟»',
+    },
+  },
+  {
+    id: 'camus-alger-occasion',
+    title: {
+      fr: 'Noces suivi de L’Été (Édition reliée)',
+      ar: 'أعراس يليه الصيف (طبعة مجلدة)',
+    },
+    author: {
+      fr: 'Albert Camus',
+      ar: 'ألبير كامو',
+    },
+    category: 'used_rare',
+    language: 'fr',
+    condition: 'used',
+    priceDzd: 1350,
+    publisher: {
+      fr: 'Gallimard (Occasion)',
+      ar: 'غاليمار (نسخة مستعملة)',
+    },
+    year: 1996,
+    pages: 184,
+    isbn: 'OCC-1996-CAM-12',
+    inStock: true,
+    coverStyle: {
+      bg: '#F0EDE6',
+      accent: '#635B4D',
+      text: '#191816',
+      motif: 'horizon',
+    },
+    synopsis: {
+      fr: 'Exemplaire d’occasion propre et sans annotations : méditations solaires sur Tipaza, Djémila et la lumière d’Alger.',
+      ar: 'نسخة مستعملة نظيفة وخالية من الهوامش: تأملات مضيئة في طبيعة تيبازة وجميلة وضوء البحر الأبيض المتوسط.',
+    },
+    excerpt: {
+      fr: "« Au printemps, Tipasa est habitée par les dieux et les dieux parlent dans le soleil et l'odeur des absinthes... »",
+      ar: '«في الربيع، تسكن الآلهة تيبازة، وتبوح السماء بأسرارها في دفء الشمس وعبق الشيح والبحر...»',
+    },
+  },
+  {
+    id: 'darwish-poemes-choisis',
+    title: {
+      fr: 'La Terre nous est étroite — Poèmes choisis',
+      ar: 'تضيق بنا الأرض — مختارات شعرية',
+    },
+    author: {
+      fr: 'Mahmoud Darwich',
+      ar: 'محمود درويش',
+    },
+    category: 'poetry',
+    language: 'ar',
+    condition: 'new',
+    priceDzd: 1100,
+    publisher: {
+      fr: 'Riad El-Rayyes Books',
+      ar: 'رياض الريس للكتب والنشر',
+    },
+    year: 2023,
+    pages: 208,
+    isbn: '978-9953-21-552-7',
+    inStock: true,
+    coverStyle: {
+      bg: '#24292E',
+      accent: '#C9B28B',
+      text: '#FAF9F6',
+      motif: 'horizon',
+    },
+    synopsis: {
+      fr: 'Anthologie soignée regroupant les poèmes majeurs sur l’exil, le chant, le café du matin et l’espoir obstiné.',
+      ar: 'مختارات شعرية منتقاة تضم أشهر قصائد درويش عن المنفى والغناء وفنجان القهوة الصباحي والأمل العنيد.',
+    },
+    excerpt: {
+      fr: "« Sur cette terre il y a ce qui mérite vie : l'hésitation d'avril, l'odeur du pain à l'aube... »",
+      ar: '«على هذه الأرض ما يستحق الحياة: تردد أبريل، رائحة الخبز في الفجر، وبدايات العشب...»',
+    },
+  },
+];

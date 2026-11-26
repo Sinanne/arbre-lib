@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display-fr: "Cormorant Garamond", Georgia, serif;
+    --font-sans-fr: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display-ar: "Amiri", Georgia, serif;
+    --font-sans-ar: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans-fr);
+    background-color: #F7F3EA;
+    color: #191815;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-sans-ar);
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", "Amiri", Georgia, serif;
+}
+
+html[dir="rtl"] .font-editorial {
+  font-family: "Amiri", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-body {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
+}
+
+html[dir="rtl"] .font-body {
+  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle linen & paper texture pattern */
+.bg-parchment-grain {
+  background-color: #F7F3EA;
+  background-image: radial-gradient(rgba(18, 51, 38, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Perspective for subtle book card depth */
+.book-stage {
+  perspective: 900px;
+}
