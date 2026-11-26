@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, type PointerEvent } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import type { Book, Locale } from '../types/library';
 
 interface BookCoverProps {
@@ -69,28 +70,80 @@ function MotifGlyph({
 export function BookCover({ book, locale, className = '' }: BookCoverProps) {
   const [imgError, setImgError] = useState(false);
 
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const smoothRotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), {
+    stiffness: 260,
+    damping: 24,
+  });
+  const smoothRotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
+    stiffness: 260,
+    damping: 24,
+  });
+
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handlePointerLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   if (book.imageUrl && !imgError) {
     return (
-      <div className={`relative w-full aspect-[3/4] overflow-hidden bg-[#ECE8DF] ${className}`}>
-        <img
-          src={book.imageUrl}
-          alt={book.title[locale]}
-          referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
+      <div
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={{ perspective: 900 }}
+        className={`relative w-full aspect-[3/4] overflow-hidden bg-[#ECE8DF] ${className}`}
+      >
+        <motion.div
+          style={{
+            rotateX: smoothRotateX,
+            rotateY: smoothRotateY,
+            transformStyle: 'preserve-3d',
+          }}
+          className="relative w-full h-full"
+        >
+          <img
+            src={book.imageUrl}
+            alt={book.title[locale]}
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          />
+        </motion.div>
       </div>
     );
   }
 
   return (
     <div
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ perspective: 900 }}
       className={`relative w-full aspect-[3/4] overflow-hidden bg-gradient-to-b from-[#EFECE4] to-[#E4DFD4] flex flex-col items-center justify-center p-6 sm:p-8 select-none ${className}`}
     >
-      {/* Tactile clothbound hardcover composition */}
-      <div
-        className="relative w-[74%] h-[84%] rounded-[3px] shadow-[0_14px_26px_-10px_rgba(25,24,22,0.28),0_2px_6px_rgba(25,24,22,0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-1 flex flex-col justify-between p-4 sm:p-5 overflow-hidden"
-        style={{ backgroundColor: book.coverStyle.bg, color: book.coverStyle.text }}
+      {/* Tactile clothbound hardcover composition with subtle 3D tilt */}
+      <motion.div
+        style={{
+          backgroundColor: book.coverStyle.bg,
+          color: book.coverStyle.text,
+          rotateX: smoothRotateX,
+          rotateY: smoothRotateY,
+          transformStyle: 'preserve-3d',
+        }}
+        className="relative w-[74%] h-[84%] rounded-[3px] shadow-[0_14px_26px_-10px_rgba(25,24,22,0.28),0_2px_6px_rgba(25,24,22,0.12)] transition-transform duration-300 ease-out group-hover:-translate-y-1 flex flex-col justify-between p-4 sm:p-5 overflow-hidden"
       >
         {/* Spine crease highlight */}
         <div
@@ -103,6 +156,12 @@ export function BookCover({ book, locale, className = '' }: BookCoverProps) {
           aria-hidden="true"
           className="absolute inset-2.5 border pointer-events-none opacity-35"
           style={{ borderColor: book.coverStyle.accent }}
+        />
+
+        {/* Hover sheen sweep */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/15 to-transparent"
         />
 
         <div className="relative z-10 text-center pt-1">
@@ -129,7 +188,7 @@ export function BookCover({ book, locale, className = '' }: BookCoverProps) {
             {book.publisher[locale]}
           </span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Subtle travertine plinth base */}
       <div

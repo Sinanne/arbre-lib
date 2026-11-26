@@ -1,9 +1,11 @@
+import { useRef } from 'react';
 import { ArrowDownRight, ArrowUpRight, MapPin } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import type { Locale } from '../types/library';
 import type { LibraryPlaceDetails } from '../hooks/useLibraryPlace';
 import { GOOGLE_MAPS_URL, UI_COPY } from '../data/translations';
 import { InteractiveLiteraryTree } from './TreeArt';
+import { FallingLeavesLayer } from './FallingLeavesLayer';
 
 interface HeroSectionProps {
   locale: Locale;
@@ -16,20 +18,37 @@ export function HeroSection({
   onToggleLocale,
   place,
 }: HeroSectionProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const treeParallaxY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const auraParallaxY = useTransform(scrollYProgress, [0, 1], [0, -45]);
+
   return (
     <section
+      ref={heroRef}
       id="top"
       className="relative bg-[#0E241C] text-[#FAF6EC] pt-5 pb-14 sm:pb-18 overflow-hidden"
     >
-      {/* Subtle radial atmospheric canopy light */}
-      <div
+      <FallingLeavesLayer />
+
+      {/* Subtle scroll-parallax radial canopy light */}
+      <motion.div
+        style={{ y: auraParallaxY }}
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 end-[-10%] w-[640px] h-[640px] rounded-full bg-[radial-gradient(circle,rgba(38,98,70,0.42)_0%,rgba(14,36,28,0)_70%)]"
+        className="pointer-events-none absolute -top-24 end-[-10%] w-[640px] h-[640px] rounded-full bg-[radial-gradient(circle,rgba(38,98,70,0.45)_0%,rgba(14,36,28,0)_70%)]"
       />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Operational Utility Strip + Bilingual Language Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 border-b border-[#C69C4E]/25">
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 border-b border-[#C69C4E]/25"
+        >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-[13px] text-[#DED6C6]">
             <span className="font-medium text-[#FAF6EC]">
               {place?.formattedAddress ?? UI_COPY.hero.ribbonLocation[locale]}
@@ -68,16 +87,16 @@ export function HeroSection({
               العربية
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Split Canopy Hero: Editorial Typography + Interactive Botanical Tree */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col justify-between py-2">
             <motion.div
               key={locale}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-6"
             >
               <p className="text-xs sm:text-[13px] tracking-[0.08em] text-[#D7B674] font-medium">
@@ -93,14 +112,21 @@ export function HeroSection({
               </p>
             </motion.div>
 
-            <div className="pt-8 lg:pt-10 flex flex-wrap items-center gap-5">
-              <a
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="pt-8 lg:pt-10 flex flex-wrap items-center gap-5"
+            >
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 href="#catalogue"
-                className="inline-flex items-center gap-2.5 px-6 py-3 min-h-[44px] text-sm font-medium text-[#0E241C] bg-[#C69C4E] rounded-lg hover:bg-[#D7B064] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF6EC]"
+                className="inline-flex items-center gap-2.5 px-6 py-3 min-h-[44px] text-sm font-medium text-[#0E241C] bg-[#C69C4E] rounded-lg hover:bg-[#D7B064] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF6EC]"
               >
                 <span>{UI_COPY.hero.primaryCta[locale]}</span>
                 <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
+              </motion.a>
 
               <a
                 href={place?.googleMapsURI ?? GOOGLE_MAPS_URL}
@@ -112,26 +138,33 @@ export function HeroSection({
                 <span>{UI_COPY.hero.secondaryCta[locale]}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-75 shrink-0" aria-hidden="true" />
               </a>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Right: Interactive Living Tree of Sayings */}
-          <div className="lg:col-span-5">
+          {/* Right: Interactive Living Tree of Sayings with gentle scroll parallax */}
+          <motion.div style={{ y: treeParallaxY }} className="lg:col-span-5">
             <InteractiveLiteraryTree locale={locale} />
-          </div>
+          </motion.div>
         </div>
 
-        {/* 4-Column Operational Highlights Strip */}
+        {/* 4-Column Operational Highlights Strip with staggered entrance */}
         <div className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-7 border-t border-[#C69C4E]/25">
           {UI_COPY.hero.highlights.map((item, idx) => (
-            <div key={idx} className="flex flex-col gap-1 pe-4">
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.35, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col gap-1 pe-4"
+            >
               <span className="font-editorial text-2xl sm:text-[1.75rem] font-semibold text-[#D7B674] tabular-nums">
                 {item.value[locale]}
               </span>
               <span className="text-xs sm:text-[13px] text-[#DED6C6]">
                 {item.label[locale]}
               </span>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

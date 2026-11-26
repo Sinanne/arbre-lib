@@ -2,5 +2,7 @@
   "name": "Librairie L'Arbre à Dires — مكتبة شجرة الأقوال",
   "description": "Librairie indépendante à Sidi Yahia, Hydra, Alger. Littérature francophone et arabe, essais, poésie, livres neufs et d'occasion, rencontres littéraires.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

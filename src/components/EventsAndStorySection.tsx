@@ -52,14 +52,14 @@ export function EventsAndStorySection({
               <p>{UI_COPY.events.storyP2[locale]}</p>
             </div>
 
-            <div className="rounded-xl overflow-hidden border border-[#C69C4E]/35 bg-[#18382C] aspect-[4/3]">
+            <div className="rounded-xl overflow-hidden border border-[#C69C4E]/35 bg-[#18382C] aspect-[4/3] group">
               {!imgFailed ? (
                 <img
                   src={SALON_IMAGE}
                   alt={UI_COPY.events.title[locale]}
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center p-8 text-center">
@@ -81,12 +81,23 @@ export function EventsAndStorySection({
             </div>
 
             <div className="divide-y divide-[#C69C4E]/20">
-              {events.map((ev) => {
+              {events.map((ev, idx) => {
                 const isReserved = Boolean(reservedIds[ev.id]);
                 const remaining = isReserved ? ev.seatsLeft - 1 : ev.seatsLeft;
 
                 return (
-                  <div key={ev.id} className="py-6 space-y-3">
+                  <motion.div
+                    key={ev.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: idx * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="py-6 space-y-3"
+                  >
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#DED6C6]">
                       <span className="font-medium text-[#D7B674]">
                         {ev.dateLabel[locale]}
@@ -114,8 +125,10 @@ export function EventsAndStorySection({
                         {UI_COPY.events.seatsLeft[locale](remaining)}
                       </span>
 
-                      <button
+                      <motion.button
                         type="button"
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.95 }}
                         onClick={() => toggleReserve(ev.id)}
                         className={`inline-flex items-center gap-2 px-4 py-2 min-h-[38px] text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           isReserved
@@ -123,15 +136,24 @@ export function EventsAndStorySection({
                             : 'bg-[#193D2F] border border-[#C69C4E]/45 text-[#FAF6EC] hover:border-[#D7B674]'
                         }`}
                       >
-                        {isReserved && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                        {isReserved && (
+                          <motion.span
+                            initial={{ scale: 0.5, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ type: 'spring', stiffness: 450, damping: 20 }}
+                            className="inline-flex"
+                          >
+                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </motion.span>
+                        )}
                         <span>
                           {isReserved
                             ? UI_COPY.events.seatReserved[locale]
                             : UI_COPY.events.reserveSeat[locale]}
                         </span>
-                      </button>
+                      </motion.button>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

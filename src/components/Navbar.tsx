@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import type { Locale } from '../types/library';
 import { UI_COPY } from '../data/translations';
 
@@ -18,6 +18,12 @@ export function Navbar({
   onOpenCart,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   const navLinks = [
     { href: '#catalogue', label: UI_COPY.nav.catalogue[locale] },
@@ -35,7 +41,6 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 bg-[#0E241C]/95 backdrop-blur-md border-b border-[#C69C4E]/25 text-[#FAF6EC]">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
           onClick={scrollToTop}
@@ -44,7 +49,6 @@ export function Navbar({
           {UI_COPY.brand[locale]}
         </a>
 
-        {/* Zone 2: 4 Single-line Nav Links */}
         <nav
           aria-label="Navigation principale"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#DED6C6]"
@@ -60,17 +64,21 @@ export function Navbar({
           ))}
         </nav>
 
-        {/* Zone 3: 1 Primary Action */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
+          <motion.button
+            key={cartCount}
+            initial={cartCount > 0 ? { scale: 1.07 } : false}
+            animate={{ scale: 1 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 20 }}
+            whileTap={{ scale: 0.96 }}
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-sm font-medium text-[#0E241C] bg-[#C69C4E] rounded-lg hover:bg-[#D7B064] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF6EC]"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-sm font-medium text-[#0E241C] bg-[#C69C4E] rounded-lg hover:bg-[#D7B064] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF6EC]"
           >
             <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{UI_COPY.nav.cart[locale]}</span>
             <span className="tabular-nums">({cartCount})</span>
-          </button>
+          </motion.button>
 
           <button
             type="button"
@@ -83,6 +91,13 @@ export function Navbar({
           </button>
         </div>
       </div>
+
+      {/* Scroll-linked reading progress line */}
+      <motion.div
+        style={{ scaleX }}
+        className="h-[2px] bg-[#C69C4E] origin-left"
+        aria-hidden="true"
+      />
 
       <AnimatePresence>
         {mobileOpen && (
